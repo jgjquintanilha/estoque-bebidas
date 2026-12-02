@@ -1,0 +1,11 @@
+# Dependências
+node_modules/
+
+# Variáveis de ambiente (senhas)
+.env
+.env.local
+
+# Build e arquivos temporários
+dist/
+.DS_Store
+*.log
