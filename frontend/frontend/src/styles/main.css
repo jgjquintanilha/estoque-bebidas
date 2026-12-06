@@ -1,0 +1,111 @@
+:root {
+  --gold: #d4af37;
+  --gold-soft: #e8cf7a;
+  --wine: #b3202e;
+  --black: #0a0a0c;
+  --panel: #141417;
+  --line: rgba(212, 175, 55, 0.22);
+}
+
+html, body, .v-application {
+  font-family: 'Inter', 'Segoe UI', Roboto, sans-serif !important;
+}
+
+/* fundo com brilho sutil dourado/vinho */
+.v-application {
+  background:
+    radial-gradient(900px 500px at 100% -10%, rgba(179, 32, 46, 0.14), transparent 60%),
+    radial-gradient(800px 500px at 0% 110%, rgba(212, 175, 55, 0.08), transparent 60%),
+    var(--black) !important;
+}
+.v-main { background: transparent; }
+
+/* títulos elegantes */
+h1, .text-h4, .text-h5, .v-card-title, .brand-title {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif !important;
+  letter-spacing: 0.01em;
+}
+h1.text-h4, .text-h4.mb-4 {
+  color: var(--gold-soft);
+  position: relative;
+  padding-bottom: 12px;
+}
+h1.text-h4::after, .text-h4.mb-4::after {
+  content: '';
+  display: block;
+  width: 72px;
+  height: 3px;
+  margin-top: 10px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--gold), var(--wine));
+}
+
+/* menu lateral */
+.v-navigation-drawer {
+  background: linear-gradient(180deg, #0e0e11 0%, #09090b 100%) !important;
+  border-right: 1px solid var(--line) !important;
+}
+.brand { display: flex; align-items: center; gap: 12px; padding: 18px 16px 14px; }
+.brand img { width: 52px; height: 52px; border-radius: 50%; box-shadow: 0 0 18px rgba(212, 175, 55, 0.35); }
+.brand-title { color: var(--gold-soft); font-size: 1.15rem; line-height: 1.1; }
+.brand-sub { color: #9b9484; font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; }
+.v-navigation-drawer .v-list-item { border-radius: 12px !important; margin-bottom: 4px; color: #cfc8b6; }
+.v-navigation-drawer .v-list-item:hover { background: rgba(212, 175, 55, 0.08); }
+.v-navigation-drawer .v-list-item--active {
+  background: linear-gradient(90deg, rgba(212, 175, 55, 0.2), rgba(179, 32, 46, 0.14)) !important;
+  color: var(--gold-soft) !important;
+  box-shadow: inset 3px 0 0 var(--gold);
+}
+
+/* barra superior */
+.app-bar {
+  background: linear-gradient(90deg, #0a0a0c 0%, #1a0a0d 60%, #2a0e13 100%) !important;
+  border-bottom: 1px solid var(--line) !important;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.5) !important;
+}
+.app-bar .v-toolbar-title { font-family: 'Playfair Display', Georgia, serif; color: var(--gold-soft); }
+
+/* cards e tabelas */
+.v-card {
+  background: var(--panel) !important;
+  border: 1px solid var(--line);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35) !important;
+}
+.v-card--variant-outlined { border-color: var(--line) !important; }
+.v-table { background: transparent !important; }
+.v-table thead th {
+  color: var(--gold) !important;
+  text-transform: uppercase;
+  font-size: 0.72rem !important;
+  letter-spacing: 0.12em;
+  border-bottom: 1px solid var(--line) !important;
+}
+.v-table tbody tr { transition: background 0.15s; }
+.v-table tbody tr:hover { background: rgba(212, 175, 55, 0.06) !important; }
+.v-table tbody td { border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important; }
+
+/* cards de indicadores do dashboard */
+.stat-card { position: relative; overflow: hidden; padding: 22px !important; }
+.stat-card::before {
+  content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+}
+.stat-card .text-overline { color: #a79f8c; letter-spacing: 0.14em; }
+.stat-card .text-h4 { font-family: 'Playfair Display', Georgia, serif; margin-top: 6px; }
+.stat-gold::before { background: var(--gold); }
+.stat-gold .text-h4 { color: var(--gold-soft); }
+.stat-green::before { background: #3fb27f; }
+.stat-green .text-h4 { color: #6fd3a6; }
+.stat-red::before { background: var(--wine); }
+.stat-red .text-h4 { color: #ff6b73; }
+
+/* botões */
+.v-btn.bg-primary { background: linear-gradient(135deg, #e8cf7a, #c49a22) !important; box-shadow: 0 4px 16px rgba(212, 175, 55, 0.25); }
+.v-btn.bg-primary:hover { box-shadow: 0 6px 22px rgba(212, 175, 55, 0.4); }
+
+/* chips */
+.v-chip { font-weight: 600; }
+
+/* scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: #3a3326; border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: var(--gold); }
