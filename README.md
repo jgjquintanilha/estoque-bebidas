@@ -1,6 +1,7 @@
 ## Alunos
 
 - João Gabriel de Jesus Pires Quintanilha
+- Eduardo Damian Bizio
 
 ## Pré-requisitos
 
