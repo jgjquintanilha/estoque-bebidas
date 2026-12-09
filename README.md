@@ -2,7 +2,8 @@
 
 - João Gabriel de Jesus Pires Quintanilha
 - Eduardo Damian Bizio
-- João Manoel Santana da Silva
+- Antônio Júnior Martins da Silva
+
 ## Pré-requisitos
 
 - Node.js 22 LTS

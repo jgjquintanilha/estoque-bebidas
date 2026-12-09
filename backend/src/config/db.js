@@ -12,4 +12,5 @@ export const pool = mysql.createPool({
   queueLimit: 0,
   charset: 'utf8mb4_unicode_ci',
   dateStrings: true, // retorna datas como string (mais previsível no front)
+  allowPublicKeyRetrieval: true,
 });
