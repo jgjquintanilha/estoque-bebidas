@@ -3,6 +3,7 @@
 - João Gabriel de Jesus Pires Quintanilha
 - Eduardo Damian Bizio
 - Antônio Júnior Martins da Silva
+- João Manoel Santana da Silva
 
 ## Pré-requisitos
 
@@ -35,3 +36,13 @@ npm run dev
 ```
 
 App rodando em `http://localhost:5173`.
+
+## Login
+
+Depois do `npm install`, rode dentro de `backend`:
+
+```bash
+npm run preparar-login
+```
+
+Usuário de teste: `teste@adega.com` / senha `adega123`.

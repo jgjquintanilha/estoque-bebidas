@@ -2,6 +2,18 @@ import { createRouter, createWebHistory } from 'vue-router';
 
 const routes = [
   {
+    path: '/login',
+    name: 'login',
+    component: () => import('../views/LoginView.vue'),
+    meta: { title: 'Entrar', publica: true },
+  },
+  {
+    path: '/logout',
+    name: 'logout',
+    component: () => import('../views/LogoutView.vue'),
+    meta: { title: 'Sair' },
+  },
+  {
     path: '/',
     name: 'dashboard',
     component: () => import('../views/DashboardView.vue'),
@@ -44,9 +56,7 @@ const router = createRouter({
   routes,
 });
 
-// TODO (futuro): route guards para Firebase Auth (ex.: exigir login em
-// todas as rotas exceto /login).
-// router.beforeEach((to, _from, next) => { ... });
+// A proteção das rotas (router.beforeEach) faz parte da autenticação.
 
 router.afterEach((to) => {
   document.title = to.meta.title ? `${to.meta.title} · Adega 24` : 'Adega 24';

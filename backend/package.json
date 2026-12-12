@@ -6,11 +6,13 @@
   "main": "src/server.js",
   "scripts": {
     "dev": "node --watch src/server.js",
+    "preparar-login": "node src/scripts/prepararBanco.js",
     "start": "node src/server.js"
   },
   "dependencies": {
+    "bcryptjs": "^3.0.2",
     "cors": "^2.8.5",
-    "dotenv": "^16.4.5",
+    "dotenv": "^16.6.1",
     "express": "^5.0.1",
     "mysql2": "^3.11.3",
     "swagger-jsdoc": "^6.3.0",

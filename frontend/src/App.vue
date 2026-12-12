@@ -1,6 +1,6 @@
 <template>
   <v-app>
-    <v-navigation-drawer v-model="drawer" :rail="rail" permanent>
+    <v-navigation-drawer v-if="mostrarMenu" v-model="drawer" :rail="rail" permanent>
       <div class="brand">
         <img :src="logo" alt="Adega 24" />
         <div v-if="!rail">
@@ -14,10 +14,11 @@
         <v-list-item prepend-icon="mdi-bottle-soda" title="Produtos" to="/produtos" />
         <v-list-item prepend-icon="mdi-tag-multiple" title="Categorias" to="/categorias" />
         <v-list-item prepend-icon="mdi-swap-horizontal" title="Movimentações" to="/movimentacoes" />
+        <v-list-item v-if="auth.autenticado" prepend-icon="mdi-logout" title="Sair" to="/logout" />
       </v-list>
     </v-navigation-drawer>
 
-    <v-app-bar class="app-bar" density="comfortable" flat>
+    <v-app-bar v-if="mostrarMenu" class="app-bar" density="comfortable" flat>
       <v-app-bar-nav-icon @click="rail = !rail" />
       <v-app-bar-title>Adega 24 · Controle de Estoque</v-app-bar-title>
       <v-spacer />
@@ -47,11 +48,17 @@
 </template>
 
 <script setup>
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
+import { useRoute } from 'vue-router';
+import { useAuthStore } from './stores/authStore.js';
 import { useUiStore } from './stores/uiStore.js';
 import logo from './assets/logo.png';
 
 const ui = useUiStore();
+const auth = useAuthStore();
+const route = useRoute();
+// esconde menu e barra na tela de login
+const mostrarMenu = computed(() => !!route.name && !route.meta.publica);
 const drawer = ref(true);
 const rail = ref(false);
 </script>

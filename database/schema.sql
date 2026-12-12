@@ -11,6 +11,16 @@ CREATE DATABASE estoque_bebidas
 USE estoque_bebidas;
 
 -- -------------------------------------------------------------
+-- Tabela de usuários (login)
+-- -------------------------------------------------------------
+CREATE TABLE usuarios (
+  id         INT AUTO_INCREMENT PRIMARY KEY,
+  nome       VARCHAR(100) NOT NULL,
+  email      VARCHAR(150) NOT NULL UNIQUE,
+  senha_hash VARCHAR(255) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- -------------------------------------------------------------
 -- Tabela de categorias
 -- -------------------------------------------------------------
 CREATE TABLE categorias (
