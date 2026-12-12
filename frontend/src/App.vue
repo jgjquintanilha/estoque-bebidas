@@ -22,6 +22,17 @@
       <v-app-bar-nav-icon @click="rail = !rail" />
       <v-app-bar-title>Adega 24 · Controle de Estoque</v-app-bar-title>
       <v-spacer />
+      <v-btn
+        v-if="auth.autenticado"
+        class="mr-2"
+        variant="outlined"
+        color="primary"
+        size="small"
+        prepend-icon="mdi-logout"
+        to="/logout"
+      >
+        Sair
+      </v-btn>
       <v-chip class="mr-2" variant="outlined" color="primary" size="small">
         v1.0
       </v-chip>

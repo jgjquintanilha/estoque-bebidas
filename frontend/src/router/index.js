@@ -1,4 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router';
+import { useAuthStore } from '../stores/authStore.js';
 
 const routes = [
   {
@@ -56,7 +57,17 @@ const router = createRouter({
   routes,
 });
 
-// A proteção das rotas (router.beforeEach) faz parte da autenticação.
+// Proteção de rotas: sem login, só a tela de login é acessível.
+router.beforeEach((to) => {
+  const auth = useAuthStore();
+
+  if (!to.meta.publica && !auth.autenticado) {
+    return { name: 'login', query: { redirect: to.fullPath } };
+  }
+  if (to.name === 'login' && auth.autenticado) {
+    return { name: 'dashboard' };
+  }
+});
 
 router.afterEach((to) => {
   document.title = to.meta.title ? `${to.meta.title} · Adega 24` : 'Adega 24';

@@ -4,6 +4,7 @@
 - Eduardo Damian Bizio
 - Antônio Júnior Martins da Silva
 - João Manoel Santana da Silva
+- Vinicius Gabriel Costa Almeida 
 
 ## Pré-requisitos
 
