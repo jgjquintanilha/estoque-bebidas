@@ -76,6 +76,7 @@
         :headers="cabecalhos"
         :items="itens"
         :items-per-page="-1"
+        :mobile="xs"
         hide-default-footer
       >
         <template #item.quantidade_estoque="{ item }">
@@ -127,6 +128,7 @@
 <script setup>
 import { computed, onMounted, ref, watch } from 'vue';
 import { storeToRefs } from 'pinia';
+import { useDisplay } from 'vuetify';
 import { useProdutosStore } from '../stores/produtosStore.js';
 import { useCategoriasStore } from '../stores/categoriasStore.js';
 import { useUiStore } from '../stores/uiStore.js';
@@ -147,6 +149,7 @@ const somenteBaixo = ref(false);
 const mostrarInativos = ref(false);
 const pagina = ref(1);
 const porPagina = 10;
+const { xs } = useDisplay(); // em telas estreitas cada produto vira um cartão
 
 const cabecalhos = [
   { title: 'Produto', key: 'nome', sortable: false },

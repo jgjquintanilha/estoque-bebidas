@@ -45,7 +45,7 @@
               <th>Produto</th>
               <th>Tipo</th>
               <th class="text-right">Qtd</th>
-              <th>Motivo</th>
+              <th class="d-none d-sm-table-cell">Motivo</th>
             </tr>
           </thead>
           <tbody>
@@ -62,7 +62,7 @@
                 </v-chip>
               </td>
               <td class="text-right">{{ m.quantidade }}</td>
-              <td>{{ m.motivo || '—' }}</td>
+              <td class="d-none d-sm-table-cell">{{ m.motivo || '—' }}</td>
             </tr>
           </tbody>
         </v-table>

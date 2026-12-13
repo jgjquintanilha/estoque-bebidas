@@ -1,6 +1,6 @@
 <template>
   <div>
-    <div class="d-flex align-center mb-4">
+    <div class="d-flex align-center flex-wrap ga-2 mb-4">
       <h1 class="text-h4">Categorias</h1>
       <v-spacer />
       <v-btn color="primary" prepend-icon="mdi-plus" @click="abrirNovo">Nova categoria</v-btn>
@@ -21,7 +21,7 @@
         <thead>
           <tr>
             <th>Nome</th>
-            <th>Descrição</th>
+            <th class="d-none d-sm-table-cell">Descrição</th>
             <th class="text-right">Produtos</th>
             <th class="text-right">Ações</th>
           </tr>
@@ -29,7 +29,7 @@
         <tbody>
           <tr v-for="c in itens" :key="c.id">
             <td>{{ c.nome }}</td>
-            <td>{{ c.descricao || '—' }}</td>
+            <td class="d-none d-sm-table-cell">{{ c.descricao || '—' }}</td>
             <td class="text-right">{{ c.total_produtos }}</td>
             <td class="text-right" style="white-space: nowrap">
               <v-btn icon="mdi-pencil" size="small" variant="text" @click="abrirEdicao(c)" />

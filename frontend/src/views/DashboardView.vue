@@ -36,7 +36,7 @@
           <thead>
             <tr>
               <th>Produto</th>
-              <th>Categoria</th>
+              <th class="d-none d-sm-table-cell">Categoria</th>
               <th class="text-right">Estoque</th>
               <th class="text-right">Mínimo</th>
             </tr>
@@ -44,7 +44,7 @@
           <tbody>
             <tr v-for="p in produtosBaixos" :key="p.id">
               <td>{{ p.nome }}</td>
-              <td>{{ p.categoria_nome }}</td>
+              <td class="d-none d-sm-table-cell">{{ p.categoria_nome }}</td>
               <td class="text-right">
                 <v-chip color="error" size="small" variant="flat">{{ p.quantidade_estoque }}</v-chip>
               </td>

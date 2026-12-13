@@ -1,9 +1,12 @@
 <template>
   <v-app>
-    <v-navigation-drawer v-if="mostrarMenu" v-model="drawer" :rail="rail" permanent>
+    <v-navigation-drawer v-if="mostrarMenu" v-model="drawer" :rail="rail && !mobile"
+      :permanent="!mobile"
+      :temporary="mobile"
+    >
       <div class="brand">
         <img :src="logo" alt="Adega 24" />
-        <div v-if="!rail">
+        <div v-if="!rail || mobile">
           <div class="brand-title">Adega 24</div>
           <div class="brand-sub">Bebidas Especiais</div>
         </div>
@@ -19,11 +22,11 @@
     </v-navigation-drawer>
 
     <v-app-bar v-if="mostrarMenu" class="app-bar" density="comfortable" flat>
-      <v-app-bar-nav-icon @click="rail = !rail" />
-      <v-app-bar-title>Adega 24 · Controle de Estoque</v-app-bar-title>
+      <v-app-bar-nav-icon @click="alternarMenu" />
+      <v-app-bar-title>{{ mobile ? 'Adega 24' : 'Adega 24 · Controle de Estoque' }}</v-app-bar-title>
       <v-spacer />
       <v-btn
-        v-if="auth.autenticado"
+        v-if="auth.autenticado && !mobile"
         class="mr-2"
         variant="outlined"
         color="primary"
@@ -33,7 +36,7 @@
       >
         Sair
       </v-btn>
-      <v-chip class="mr-2" variant="outlined" color="primary" size="small">
+      <v-chip v-if="!mobile" class="mr-2" variant="outlined" color="primary" size="small">
         v1.0
       </v-chip>
     </v-app-bar>
@@ -59,7 +62,8 @@
 </template>
 
 <script setup>
-import { computed, ref } from 'vue';
+import { computed, ref, watch } from 'vue';
+import { useDisplay } from 'vuetify';
 import { useRoute } from 'vue-router';
 import { useAuthStore } from './stores/authStore.js';
 import { useUiStore } from './stores/uiStore.js';
@@ -70,6 +74,14 @@ const auth = useAuthStore();
 const route = useRoute();
 // esconde menu e barra na tela de login
 const mostrarMenu = computed(() => !!route.name && !route.meta.publica);
-const drawer = ref(true);
+const { mobile } = useDisplay();
+// no celular o menu começa fechado; no computador, aberto
+const drawer = ref(!mobile.value);
 const rail = ref(false);
+watch(mobile, (celular) => (drawer.value = !celular));
+
+function alternarMenu() {
+  if (mobile.value) drawer.value = !drawer.value;
+  else rail.value = !rail.value;
+}
 </script>
