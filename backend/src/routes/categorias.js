@@ -1,13 +1,16 @@
 import { Router } from 'express';
-import { validar } from '../middlewares/validation.js';
+import { validar, validarId } from '../middlewares/validation.js';
 import * as controller from '../controllers/categoriasController.js';
 
 const router = Router();
 
 const schemaCategoria = {
-  nome: { obrigatorio: true, tipo: 'string' },
-  descricao: { tipo: 'string' },
+  nome: { obrigatorio: true, tipo: 'string', maxLength: 100 },
+  descricao: { tipo: 'string', maxLength: 255 },
 };
+
+// Todo :id da rota precisa ser um inteiro positivo
+router.param('id', validarId);
 
 /**
  * @openapi

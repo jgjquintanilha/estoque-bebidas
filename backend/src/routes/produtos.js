@@ -1,23 +1,34 @@
 import { Router } from 'express';
-import { validar } from '../middlewares/validation.js';
+import { validar, validarId, validarQuery } from '../middlewares/validation.js';
 import * as controller from '../controllers/produtosController.js';
 
 const router = Router();
 
 const schemaProduto = {
-  nome:               { obrigatorio: true, tipo: 'string' },
-  marca:              { obrigatorio: true, tipo: 'string' },
-  categoria_id:       { obrigatorio: true, tipo: 'number', min: 1 },
-  volume_ml:          { obrigatorio: true, tipo: 'number', min: 1 },
-  teor_alcoolico:     { obrigatorio: true, tipo: 'number', min: 0 },
-  preco_custo:        { obrigatorio: true, tipo: 'number', min: 0 },
-  preco_venda:        { obrigatorio: true, tipo: 'number', min: 0 },
-  quantidade_estoque: { obrigatorio: true, tipo: 'number', min: 0 },
-  estoque_minimo:     { obrigatorio: true, tipo: 'number', min: 0 },
-  codigo_barras:      { obrigatorio: true, tipo: 'string' },
+  nome:               { obrigatorio: true, tipo: 'string', maxLength: 150 },
+  marca:              { obrigatorio: true, tipo: 'string', maxLength: 100 },
+  categoria_id:       { obrigatorio: true, tipo: 'number', inteiro: true, min: 1, max: 2147483647 },
+  volume_ml:          { obrigatorio: true, tipo: 'number', inteiro: true, min: 1, max: 100000 },
+  teor_alcoolico:     { obrigatorio: true, tipo: 'number', min: 0, max: 100 },
+  preco_custo:        { obrigatorio: true, tipo: 'number', min: 0, max: 99999999.99 },
+  preco_venda:        { obrigatorio: true, tipo: 'number', min: 0, max: 99999999.99 },
+  quantidade_estoque: { obrigatorio: true, tipo: 'number', inteiro: true, min: 0, max: 2147483647 },
+  estoque_minimo:     { obrigatorio: true, tipo: 'number', inteiro: true, min: 0, max: 2147483647 },
+  codigo_barras:      { obrigatorio: true, tipo: 'string', maxLength: 50 },
   ativo:              { tipo: 'boolean' },
   data_validade:      { obrigatorio: true, tipo: 'date' },
 };
+
+// Filtros aceitos na listagem (GET /produtos)
+const filtrosProduto = {
+  busca:            { tipo: 'texto', maxLength: 100 },
+  categoria_id:     { tipo: 'inteiro' },
+  estoque_baixo:    { enum: ['true', 'false'] },
+  incluir_inativos: { enum: ['true', 'false'] },
+};
+
+// Todo :id da rota precisa ser um inteiro positivo
+router.param('id', validarId);
 
 /**
  * @openapi
@@ -67,7 +78,7 @@ const schemaProduto = {
  *       500:
  *         description: Erro interno do servidor.
  */
-router.get('/', controller.listar);
+router.get('/', validarQuery(filtrosProduto), controller.listar);
 
 /**
  * @openapi

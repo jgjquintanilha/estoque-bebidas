@@ -1,14 +1,20 @@
 import { Router } from 'express';
-import { validar } from '../middlewares/validation.js';
+import { validar, validarQuery } from '../middlewares/validation.js';
 import * as controller from '../controllers/movimentacoesController.js';
 
 const router = Router();
 
 const schemaMovimentacao = {
-  produto_id: { obrigatorio: true, tipo: 'number', min: 1 },
+  produto_id: { obrigatorio: true, tipo: 'number', inteiro: true, min: 1, max: 2147483647 },
   tipo:       { obrigatorio: true, tipo: 'string', enum: ['ENTRADA', 'SAIDA'] },
-  quantidade: { obrigatorio: true, tipo: 'number', min: 1 },
-  motivo:     { tipo: 'string' },
+  quantidade: { obrigatorio: true, tipo: 'number', inteiro: true, min: 1, max: 2147483647 },
+  motivo:     { tipo: 'string', maxLength: 255 },
+};
+
+// Filtros aceitos na listagem (GET /movimentacoes)
+const filtrosMovimentacao = {
+  produto_id: { tipo: 'inteiro' },
+  tipo:       { enum: ['ENTRADA', 'SAIDA'] },
 };
 
 /**
@@ -77,6 +83,6 @@ router.post('/', validar(schemaMovimentacao), controller.criar);
  *       500:
  *         description: Erro interno do servidor.
  */
-router.get('/', controller.listar);
+router.get('/', validarQuery(filtrosMovimentacao), controller.listar);
 
 export default router;
