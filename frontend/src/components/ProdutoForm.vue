@@ -197,7 +197,7 @@ watch(
 );
 
 const obrigatorio = (v) =>
-  (v !== null && v !== undefined && v !== '' && v !== 0) || 'Campo obrigatório';
+  (v !== null && v !== undefined && v !== '') || 'Campo obrigatório';
 
 const naoNegativo = (v) =>
   v === null || v === undefined || Number(v) >= 0 || 'Deve ser ≥ 0';

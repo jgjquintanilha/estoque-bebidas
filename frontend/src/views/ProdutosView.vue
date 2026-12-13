@@ -87,6 +87,7 @@
             {{ item.quantidade_estoque }}
           </v-chip>
         </template>
+        <template #item.preco_custo="{ item }">{{ formatarMoeda(item.preco_custo) }}</template>
         <template #item.preco_venda="{ item }">{{ formatarMoeda(item.preco_venda) }}</template>
         <template #item.data_validade="{ item }">{{ formatarDia(item.data_validade) }}</template>
         <template #item.ativo="{ item }">
@@ -153,6 +154,7 @@ const cabecalhos = [
   { title: 'Categoria', key: 'categoria_nome', sortable: false },
   { title: 'Estoque', key: 'quantidade_estoque', sortable: false },
   { title: 'Mínimo', key: 'estoque_minimo', sortable: false },
+  { title: 'Custo', key: 'preco_custo', sortable: false },
   { title: 'Venda', key: 'preco_venda', sortable: false },
   { title: 'Validade', key: 'data_validade', sortable: false },
   { title: 'Ativo', key: 'ativo', sortable: false },
