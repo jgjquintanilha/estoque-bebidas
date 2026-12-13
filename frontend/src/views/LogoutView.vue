@@ -22,8 +22,8 @@ const auth = useAuthStore();
 const ui = useUiStore();
 const router = useRouter();
 
-function sair() {
-  auth.logout();
+async function sair() {
+  await auth.logout();
   ui.notificar('Você saiu da conta.');
   router.replace({ name: 'login' });
 }

@@ -58,8 +58,10 @@ const router = createRouter({
 });
 
 // Proteção de rotas: sem login, só a tela de login é acessível.
-router.beforeEach((to) => {
+router.beforeEach(async (to) => {
   const auth = useAuthStore();
+  // Espera o Firebase restaurar a sessão (importante após F5).
+  await auth.inicializar();
 
   if (!to.meta.publica && !auth.autenticado) {
     return { name: 'login', query: { redirect: to.fullPath } };

@@ -11,29 +11,27 @@
         {{ erro }}
       </v-alert>
 
-      <v-form @submit.prevent="entrar">
-        <v-text-field
-          v-model.trim="email"
-          label="E-mail"
-          type="email"
-          autocomplete="username"
-          prepend-inner-icon="mdi-email-outline"
-          :rules="regrasEmail"
-        />
-        <v-text-field
-          v-model="senha"
-          label="Senha"
-          :type="mostrarSenha ? 'text' : 'password'"
-          autocomplete="current-password"
-          prepend-inner-icon="mdi-lock-outline"
-          :append-inner-icon="mostrarSenha ? 'mdi-eye-off' : 'mdi-eye'"
-          :rules="regrasSenha"
-          @click:append-inner="mostrarSenha = !mostrarSenha"
-        />
-        <v-btn type="submit" color="primary" size="large" block :loading="carregando">
-          Entrar
-        </v-btn>
-      </v-form>
+      <v-alert
+        v-if="!firebaseConfigurado"
+        type="warning"
+        variant="tonal"
+        density="compact"
+        class="mb-4"
+      >
+        Firebase não configurado. Crie o arquivo <code>frontend/.env</code> (veja o README).
+      </v-alert>
+
+      <v-btn
+        color="primary"
+        size="large"
+        block
+        prepend-icon="mdi-google"
+        :loading="carregando"
+        :disabled="!firebaseConfigurado"
+        @click="entrar"
+      >
+        Entrar com Google
+      </v-btn>
     </v-card>
   </div>
 </template>
@@ -42,32 +40,21 @@
 import { ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { useAuthStore } from '../stores/authStore.js';
+import { firebaseConfigurado } from '../services/firebase.js';
 import logo from '../assets/logo.png';
 
 const auth = useAuthStore();
 const route = useRoute();
 const router = useRouter();
 
-const email = ref('');
-const senha = ref('');
-const mostrarSenha = ref(false);
 const carregando = ref(false);
 const erro = ref('');
 
-const regrasEmail = [
-  (v) => !!v || 'Informe o e-mail.',
-  (v) => /^\S+@\S+\.\S+$/.test(v) || 'Digite um e-mail válido.',
-];
-const regrasSenha = [(v) => !!v || 'Informe a senha.'];
-
-async function entrar(evento) {
-  const { valid } = await evento;
-  if (!valid) return;
-
+async function entrar() {
   erro.value = '';
   carregando.value = true;
   try {
-    await auth.login(email.value, senha.value);
+    await auth.login();
     router.push(route.query.redirect || '/');
   } catch (e) {
     erro.value = e.message;
