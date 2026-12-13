@@ -106,9 +106,29 @@
           :rules="[obrigatorio]"
           variant="outlined"
         />
+        <v-btn
+          variant="tonal"
+          color="primary"
+          prepend-icon="mdi-barcode"
+          :loading="buscando"
+          :disabled="!modelo.codigo_barras"
+          @click="buscarPorCodigo"
+        >
+          Buscar dados
+        </v-btn>
       </v-col>
 
-      <v-col cols="12" md="6" class="d-flex align-center">
+      <v-col cols="12" md="3">
+        <v-text-field
+          v-model="modelo.data_validade"
+          label="Data de validade *"
+          type="date"
+          :rules="[obrigatorio]"
+          variant="outlined"
+        />
+      </v-col>
+
+      <v-col cols="12" md="3" class="d-flex align-center">
         <v-switch v-model="modelo.ativo" label="Produto ativo" color="primary" />
       </v-col>
     </v-row>
@@ -132,6 +152,8 @@
 
 <script setup>
 import { reactive, ref, watch } from 'vue';
+import { useUiStore } from '../stores/uiStore.js';
+import { buscarProduto } from '../services/openFoodFacts.js';
 
 const props = defineProps({
   modeloInicial: { type: Object, required: true },
@@ -141,6 +163,28 @@ const props = defineProps({
 });
 
 const emit = defineEmits(['submit', 'cancelar']);
+
+const ui = useUiStore();
+const buscando = ref(false);
+
+async function buscarPorCodigo() {
+  buscando.value = true;
+  try {
+    const p = await buscarProduto(modelo.codigo_barras);
+    if (!p) {
+      ui.notificarErro('Código não encontrado na Open Food Facts. Preencha manualmente.');
+      return;
+    }
+    if (p.nome) modelo.nome = p.nome;
+    if (p.marca) modelo.marca = p.marca;
+    if (p.volume_ml) modelo.volume_ml = p.volume_ml;
+    ui.notificar('Dados encontrados. Confira antes de salvar.');
+  } catch (e) {
+    ui.notificarErro('Não foi possível consultar a Open Food Facts. Tente novamente.');
+  } finally {
+    buscando.value = false;
+  }
+}
 
 const formRef = ref(null);
 const formValido = ref(false);

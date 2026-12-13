@@ -33,6 +33,14 @@ export function validar(schema) {
         erros.push(`"${nome}" deve ser booleano.`);
       }
 
+      // data no formato AAAA-MM-DD, e que exista no calendário
+      if (regra.tipo === 'date') {
+        const d = new Date(`${valor}T00:00:00Z`);
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(valor) || Number.isNaN(d.getTime()) || d.toISOString().slice(0, 10) !== valor) {
+          erros.push(`"${nome}" deve ser uma data válida.`);
+        }
+      }
+
       if (regra.enum && !regra.enum.includes(valor)) {
         erros.push(`"${nome}" deve ser um dos valores: ${regra.enum.join(', ')}.`);
       }

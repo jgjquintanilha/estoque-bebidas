@@ -17,7 +17,7 @@ Sistema para controlar o estoque de uma loja de bebidas. Front-end em Vue 3, Vit
 Entidades:
 
 - **Categorias** (nome, descrição).
-- **Produtos** (nome, marca, categoria, volume, teor alcoólico, preços de custo e venda, estoque atual e mínimo, código de barras, ativo). Cada produto pertence a uma categoria.
+- **Produtos** (nome, marca, categoria, volume, teor alcoólico, preços de custo e venda, estoque atual e mínimo, código de barras, ativo, data de validade). Cada produto pertence a uma categoria.
 - **Movimentações de estoque** (entradas e saídas de cada produto).
 
 Funcionalidades:
@@ -26,6 +26,7 @@ Funcionalidades:
 - Cadastro, edição e exclusão de categorias.
 - Cadastro, edição e desativação de produtos.
 - Busca de produtos por texto, categoria e estoque baixo.
+- Preenchimento de nome, marca e volume pelo código de barras, usando a API pública [Open Food Facts](https://world.openfoodfacts.org).
 - Registro e histórico de movimentações.
 - Painel com total de produtos, valor em estoque e alertas de estoque mínimo.
 

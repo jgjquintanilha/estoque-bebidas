@@ -45,6 +45,7 @@ CREATE TABLE produtos (
   estoque_minimo     INT            NOT NULL DEFAULT 0,
   codigo_barras      VARCHAR(50)    NOT NULL UNIQUE,
   ativo              BOOLEAN        NOT NULL DEFAULT TRUE,
+  data_validade      DATE           NOT NULL DEFAULT '2027-12-31',
   criado_em          TIMESTAMP      NOT NULL DEFAULT CURRENT_TIMESTAMP,
   atualizado_em      TIMESTAMP      NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   CONSTRAINT fk_produtos_categoria

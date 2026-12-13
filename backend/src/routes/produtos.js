@@ -16,6 +16,7 @@ const schemaProduto = {
   estoque_minimo:     { obrigatorio: true, tipo: 'number', min: 0 },
   codigo_barras:      { obrigatorio: true, tipo: 'string' },
   ativo:              { tipo: 'boolean' },
+  data_validade:      { obrigatorio: true, tipo: 'date' },
 };
 
 /**

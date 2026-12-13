@@ -102,19 +102,19 @@ export async function criar(req, res, next) {
     const {
       nome, marca, categoria_id, volume_ml, teor_alcoolico,
       preco_custo, preco_venda, quantidade_estoque, estoque_minimo,
-      codigo_barras, ativo,
+      codigo_barras, ativo, data_validade,
     } = req.body;
 
     const [result] = await pool.query(
       `INSERT INTO produtos
         (nome, marca, categoria_id, volume_ml, teor_alcoolico,
          preco_custo, preco_venda, quantidade_estoque, estoque_minimo,
-         codigo_barras, ativo)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+         codigo_barras, ativo, data_validade)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       [
         nome, marca, categoria_id, volume_ml, teor_alcoolico,
         preco_custo, preco_venda, quantidade_estoque, estoque_minimo,
-        codigo_barras, ativo === undefined ? true : Boolean(ativo),
+        codigo_barras, ativo === undefined ? true : Boolean(ativo), data_validade,
       ],
     );
 
@@ -136,7 +136,7 @@ export async function atualizar(req, res, next) {
     const {
       nome, marca, categoria_id, volume_ml, teor_alcoolico,
       preco_custo, preco_venda, quantidade_estoque, estoque_minimo,
-      codigo_barras, ativo,
+      codigo_barras, ativo, data_validade,
     } = req.body;
 
     const [result] = await pool.query(
@@ -144,12 +144,12 @@ export async function atualizar(req, res, next) {
           SET nome = ?, marca = ?, categoria_id = ?, volume_ml = ?,
               teor_alcoolico = ?, preco_custo = ?, preco_venda = ?,
               quantidade_estoque = ?, estoque_minimo = ?, codigo_barras = ?,
-              ativo = ?
+              ativo = ?, data_validade = ?
         WHERE id = ?`,
       [
         nome, marca, categoria_id, volume_ml, teor_alcoolico,
         preco_custo, preco_venda, quantidade_estoque, estoque_minimo,
-        codigo_barras, ativo === undefined ? true : Boolean(ativo),
+        codigo_barras, ativo === undefined ? true : Boolean(ativo), data_validade,
         req.params.id,
       ],
     );

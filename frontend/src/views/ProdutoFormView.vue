@@ -48,6 +48,7 @@ const modeloVazio = {
   estoque_minimo: 0,
   codigo_barras: '',
   ativo: true,
+  data_validade: '',
 };
 
 const modeloInicial = ref({ ...modeloVazio });
@@ -78,6 +79,7 @@ onMounted(async () => {
         estoque_minimo: Number(p.estoque_minimo),
         codigo_barras: p.codigo_barras,
         ativo: Boolean(p.ativo),
+        data_validade: p.data_validade?.slice(0, 10) || '',
       };
     }
     modeloPronto.value = true;

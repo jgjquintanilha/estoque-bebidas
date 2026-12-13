@@ -44,6 +44,14 @@
             density="compact"
             @update:model-value="aoFiltrar"
           />
+          <v-switch
+            v-model="mostrarInativos"
+            label="Mostrar inativos"
+            color="primary"
+            hide-details
+            density="compact"
+            @update:model-value="aoFiltrar"
+          />
         </v-col>
       </v-row>
     </v-card>
@@ -64,54 +72,35 @@
     </EmptyState>
 
     <v-card v-else variant="outlined">
-      <v-table>
-        <thead>
-          <tr>
-            <th>Produto</th>
-            <th>Marca</th>
-            <th>Categoria</th>
-            <th class="text-right">Estoque</th>
-            <th class="text-right">Mínimo</th>
-            <th class="text-right">Custo</th>
-            <th class="text-right">Venda</th>
-            <th class="text-right">Ações</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr v-for="p in itens" :key="p.id">
-            <td>{{ p.nome }}</td>
-            <td>{{ p.marca }}</td>
-            <td>{{ p.categoria_nome }}</td>
-            <td class="text-right">
-              <v-chip
-                :color="Number(p.quantidade_estoque) < Number(p.estoque_minimo) ? 'error' : 'success'"
-                size="small"
-                variant="flat"
-              >
-                {{ p.quantidade_estoque }}
-              </v-chip>
-            </td>
-            <td class="text-right">{{ p.estoque_minimo }}</td>
-            <td class="text-right">{{ formatarMoeda(p.preco_custo) }}</td>
-            <td class="text-right">{{ formatarMoeda(p.preco_venda) }}</td>
-            <td class="text-right" style="white-space: nowrap">
-              <v-btn
-                icon="mdi-pencil"
-                size="small"
-                variant="text"
-                :to="`/produtos/${p.id}/editar`"
-              />
-              <v-btn
-                icon="mdi-delete"
-                size="small"
-                variant="text"
-                color="error"
-                @click="confirmarExclusao(p)"
-              />
-            </td>
-          </tr>
-        </tbody>
-      </v-table>
+      <v-data-table
+        :headers="cabecalhos"
+        :items="itens"
+        :items-per-page="-1"
+        hide-default-footer
+      >
+        <template #item.quantidade_estoque="{ item }">
+          <v-chip
+            :color="Number(item.quantidade_estoque) < Number(item.estoque_minimo) ? 'error' : 'success'"
+            size="small"
+            variant="flat"
+          >
+            {{ item.quantidade_estoque }}
+          </v-chip>
+        </template>
+        <template #item.preco_venda="{ item }">{{ formatarMoeda(item.preco_venda) }}</template>
+        <template #item.data_validade="{ item }">{{ formatarDia(item.data_validade) }}</template>
+        <template #item.ativo="{ item }">
+          <v-chip size="small" :color="item.ativo ? 'success' : undefined">
+            {{ item.ativo ? 'Sim' : 'Não' }}
+          </v-chip>
+        </template>
+        <template #item.acoes="{ item }">
+          <div style="white-space: nowrap">
+            <v-btn icon="mdi-pencil" size="small" variant="text" :to="`/produtos/${item.id}/editar`" />
+            <v-btn icon="mdi-delete" size="small" variant="text" color="error" @click="confirmarExclusao(item)" />
+          </div>
+        </template>
+      </v-data-table>
 
       <div class="d-flex justify-center py-4">
         <v-pagination
@@ -142,7 +131,7 @@ import { useCategoriasStore } from '../stores/categoriasStore.js';
 import { useUiStore } from '../stores/uiStore.js';
 import EmptyState from '../components/EmptyState.vue';
 import ConfirmDialog from '../components/ConfirmDialog.vue';
-import { formatarMoeda } from '../utils/formatters.js';
+import { formatarMoeda, formatarDia } from '../utils/formatters.js';
 
 const produtosStore = useProdutosStore();
 const categoriasStore = useCategoriasStore();
@@ -154,8 +143,21 @@ const { itens: categorias } = storeToRefs(categoriasStore);
 const buscaLocal = ref('');
 const categoriaId = ref(null);
 const somenteBaixo = ref(false);
+const mostrarInativos = ref(false);
 const pagina = ref(1);
 const porPagina = 10;
+
+const cabecalhos = [
+  { title: 'Produto', key: 'nome', sortable: false },
+  { title: 'Marca', key: 'marca', sortable: false },
+  { title: 'Categoria', key: 'categoria_nome', sortable: false },
+  { title: 'Estoque', key: 'quantidade_estoque', sortable: false },
+  { title: 'Mínimo', key: 'estoque_minimo', sortable: false },
+  { title: 'Venda', key: 'preco_venda', sortable: false },
+  { title: 'Validade', key: 'data_validade', sortable: false },
+  { title: 'Ativo', key: 'ativo', sortable: false },
+  { title: 'Ações', key: 'acoes', sortable: false },
+];
 
 const totalPaginas = computed(() => Math.max(1, Math.ceil(total.value / porPagina)));
 
@@ -183,6 +185,7 @@ async function carregar() {
       busca: buscaLocal.value || undefined,
       categoria_id: categoriaId.value || undefined,
       estoque_baixo: somenteBaixo.value ? 'true' : undefined,
+      incluir_inativos: mostrarInativos.value ? 'true' : undefined,
       pagina: pagina.value,
       por_pagina: porPagina,
     });
